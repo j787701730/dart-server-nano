@@ -199,9 +199,10 @@ class ContextRequest {
     }
 
     Stream stream = multipart;
-    var isText = contentType == null ||
-        contentType.primaryType == 'text' ||
-        contentType.mimeType == 'application/json';
+    var isText = !disposition.parameters.containsKey('filename') &&
+        (contentType == null ||
+            contentType.primaryType == 'text' ||
+            contentType.mimeType == 'application/json');
     if (isText) {
       Encoding? encoding;
       if (contentType?.charset != null) {
@@ -336,9 +337,10 @@ class HttpMultipartFormData extends Stream {
     }
 
     Stream stream = multipart;
-    var isText = contentType == null ||
-        contentType.primaryType == 'text' ||
-        contentType.mimeType == 'application/json';
+    var isText = !disposition.parameters.containsKey('filename') &&
+        (contentType == null ||
+            contentType.primaryType == 'text' ||
+            contentType.mimeType == 'application/json');
     if (isText) {
       Encoding? encoding;
       if (contentType?.charset != null) {

@@ -1,4 +1,4 @@
-library server_nano;
+library;
 
 import 'dart:async';
 import 'dart:convert';

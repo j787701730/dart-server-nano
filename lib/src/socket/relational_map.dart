@@ -111,7 +111,7 @@ class RelationalMap<K, V> {
   }
 }
 
-test() {
+void test() {
   final map = RelationalMap<String, int>();
   map.createRelation("John", 1);
   map.createRelation("John", 2);
